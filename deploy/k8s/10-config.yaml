@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aiwos-config
+  namespace: aiwos
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  HOSTNAME: "0.0.0.0"
+  TOKENROUTER_BASE_URL: "https://api.tokenrouter.com/v1"
+  TOKENROUTER_DEFAULT_MODEL: "MiniMax-M3"
+  LOG_LEVEL: "info"
+  NEXT_TELEMETRY_DISABLED: "1"
+---
+# IMPORTANT: replace the values below with sealed-secrets or external-secrets in prod
+apiVersion: v1
+kind: Secret
+metadata:
+  name: aiwos-secrets
+  namespace: aiwos
+type: Opaque
+stringData:
+  NEXT_PUBLIC_SUPABASE_URL: "https://YOUR_PROJECT.supabase.co"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: "REPLACE_ME"
+  SUPABASE_SERVICE_ROLE_KEY: "REPLACE_ME"
+  TOKENROUTER_API_KEY: "REPLACE_ME"
+  ENCRYPTION_KEY: "REPLACE_ME_64_CHAR_HEX"
+  NEXT_PUBLIC_APP_URL: "https://ai.example.com"
+  UPSTASH_REDIS_REST_URL: ""
+  UPSTASH_REDIS_REST_TOKEN: ""
+  TAVILY_API_KEY: ""
+  GITHUB_TOKEN: ""
+  SENTRY_DSN: ""

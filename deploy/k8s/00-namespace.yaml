@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aiwos
+  labels:
+    app.kubernetes.io/name: ai-workspace-os
+    app.kubernetes.io/part-of: aiwos

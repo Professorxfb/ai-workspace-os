@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: aiwos-app
+  namespace: aiwos
+  labels:
+    app.kubernetes.io/name: ai-workspace-os
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ai-workspace-os
+  endpoints:
+    - port: http
+      path: /api/health
+      interval: 30s

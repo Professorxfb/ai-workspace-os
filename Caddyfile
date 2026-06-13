@@ -1,0 +1,40 @@
+# Replace `your-domain.com` with your real domain
+your-domain.com, www.your-domain.com {
+    reverse_proxy app:3000
+    encode gzip zstd
+    tls {
+        protocols tls1.2 tls1.3
+    }
+
+    header {
+        # Security headers
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(self), microphone=(self), geolocation=()"
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        # Remove server info
+        -Server
+    }
+
+    # Cache static assets aggressively
+    @assets path /_next/static/* /icon-*.png /manifest.json
+    header @assets Cache-Control "public, max-age=31536000, immutable"
+
+    # Service worker must not be cached aggressively
+    @sw path /sw.js
+    header @sw Cache-Control "public, max-age=0, must-revalidate"
+    header @sw Service-Worker-Allowed "/"
+
+    log {
+        output file /data/access.log {
+            roll_size 100mb
+            roll_keep 5
+        }
+    }
+}
+
+# Optional: HTTP → HTTPS
+http://your-domain.com {
+    redir https://your-domain.com{uri} permanent
+}

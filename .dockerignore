@@ -1,0 +1,40 @@
+# Local development
+node_modules
+.next
+out
+build
+dist
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode
+.idea
+*.swp
+
+# Docker
+Dockerfile.bak
+
+# Supabase
+supabase/.branches
+supabase/.temp
+supabase/.env
+
+# Misc
+.pnpm-store
+coverage
+.cache
+.turbo

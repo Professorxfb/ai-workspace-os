@@ -1,0 +1,31 @@
+# Uses ingress-nginx + cert-manager. Replace `ai.example.com` with your domain.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aiwos
+  namespace: aiwos
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/proxy-body-size: "60m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection $connection_upgrade;
+      proxy_buffering off;
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [ai.example.com]
+      secretName: aiwos-tls
+  rules:
+    - host: ai.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: aiwos-app
+                port:
+                  number: 80
